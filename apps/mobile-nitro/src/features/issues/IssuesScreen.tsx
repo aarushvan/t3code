@@ -1,3 +1,4 @@
+import { countRender } from "../../renderCount.ts";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import {
   continueIssuePage,
@@ -289,6 +290,7 @@ export function IssuesScreen() {
   const theme = useTheme();
   const m = useMessages();
   const insets = useSafeArea("left", "right", "bottom");
+  countRender("Issues", Platform.OS === "android" ? insets.bottom + 88 : 16);
   const environments = useAtomValue(forgeEnvironmentsAtom);
   const projects = useAtomValue(environmentProjects.projectsAtom);
   const [state, setState] = useState<IssueListState>("open");

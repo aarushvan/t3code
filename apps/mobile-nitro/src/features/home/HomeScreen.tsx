@@ -1,3 +1,4 @@
+import { countRender } from "../../renderCount.ts";
 import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentProject,
@@ -1340,6 +1341,7 @@ function ChatsContent() {
     noticeClearance,
     Platform.OS === "android" ? verticalInsets.bottom + 88 : 16,
   );
+  countRender("Home.ChatsContent", listBottomPadding);
   const listHeight =
     height -
     listBottomPadding -

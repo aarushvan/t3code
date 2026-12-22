@@ -1,3 +1,4 @@
+import { countRender } from "../../renderCount.ts";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, type Msg } from "gt-i18n";
 import { useMemo, useState } from "react";
@@ -539,6 +540,7 @@ function settingsSections(input: {
 export function SettingsScreen() {
   const theme = useTheme();
   const insets = useSafeArea(...(Platform.OS === "android" ? (["bottom"] as const) : []));
+  countRender("Settings", Platform.OS === "android" ? insets.bottom + 96 : 24);
   const navigation = useNavigation<Navigation>();
   const splitRole = useSplitRole();
   const splitExpanded = useIsSplitExpanded();
