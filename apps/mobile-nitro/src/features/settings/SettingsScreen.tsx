@@ -1,3 +1,4 @@
+import { countRender } from "../../renderCount.ts";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, type Msg } from "gt-i18n";
 import { useMemo, useState } from "react";
@@ -566,6 +567,7 @@ function settingsSections(input: {
 export function SettingsScreen() {
   const theme = useTheme();
   const listBottomPadding = useListBottomPadding(24);
+  countRender("Settings", listBottomPadding);
   const navigation = useNavigation<Navigation>();
   const splitRole = useSplitRole();
   const splitExpanded = useIsSplitExpanded();

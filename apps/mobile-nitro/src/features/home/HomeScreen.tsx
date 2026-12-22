@@ -1,3 +1,4 @@
+import { countRender } from "../../renderCount.ts";
 import { foldSearchText } from "@t3tools/shared/path";
 import { useAtomValue } from "@effect/atom-react";
 import type {
@@ -1341,6 +1342,7 @@ function ChatsContent() {
   ).top;
   const bottomInset = useBottomInset();
   const listBottomPadding = useListBottomPadding(16, noticeClearance);
+  countRender("Home.ChatsContent", listBottomPadding);
   const listHeight =
     height -
     listBottomPadding -
